@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <h1>To-Do-Liste</h1>
+
+    <!-- EingabeFeld für Hausaufgabe -->
+    <input id="userInput" placeholder="Aufgabe eingeben">
+    <!-- Button zum Hinzufügen der Aufgabe-->
+    <button id="buttonAddTask">Hinzufügen</button>
+    <!-- Liste der Aufgaben -->
+    <ul id="taskList"></ul>
+
+    <script>
+        //Elemente holen
+        const userInput = document.getElementById("userInput");
+        const buttonAddTask = document.getElementById("buttonAddTask");
+        const taskList = document.getElementById("taskList");
+
+        //Eigene Aufgabenliste 
+        const meineAufgaben = [
+            "Einkaufen gehen",
+            "Hausaufgaben machen",
+            "Zimmer aufräumen",
+            "Essen machen",
+            "Essen",
+            "Freunde anrufen",
+            "Gaming Session",
+            "Duschen gehen",
+            "Schlafen gehen"
+
+        ];
+
+        // Funktion, um eigene Aufgaben in die Liste einzufügen
+        function showMeineAufgaben(tasks) {
+            for (let i = 0; i <tasks.length; i++) {
+                const newTask = document.createElement("li");
+                newTask.innerText = tasks[i];
+                taskList.appendChild(newTask);
+            }
+        }
+
+        // Eigene Aufgaben direkt beim Laden anzeigen
+        showMeineAufgaben(meineAufgaben);
+
+
+
+        //Wenn Button geklickt wird 
+        buttonAddTask.addEventListener("click", function() {
+            const text = userInput.value;
+
+            if (text.trim() === "") return; // Leere Eingabe ignorieren
+
+            const newTask = document.createElement("li"); // Neues <li>
+            newTask.innerText = text; // Text rein 
+            taskList.appendChild(newTask); // Zur Liste hinzufügen 
+
+            userInput.value = ""; // Eingabefeld leeren
+        });
+ 
+    </script>
+
+</body>
+
+</html>
+
+
